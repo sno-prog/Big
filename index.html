@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Trabalho</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Courier New", monospace;
+      background-color: black;
+      color: #eee;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* Tela inicial */
+    #inicio {
+      display: block;
+    }
+
+    button {
+      padding: 15px 40px;
+      font-size: 1.2em;
+      border: 2px solid crimson;
+      border-radius: 6px;
+      cursor: pointer;
+      background-color: transparent;
+      color: crimson;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: crimson;
+      color: black;
+    }
+
+    /* Tela final */
+    #terror {
+      display: none;
+      animation: piscar 2s infinite;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #terror p {
+      font-size: 2.5em;
+      font-weight: bold;
+      margin-bottom: 30px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    @keyframes piscar {
+      0%, 100% { background-color: black; color: #ff0000; }
+      50% { background-color: #2b0000; color: #111; }
+    }
+
+    .caveiras {
+      margin-top: 40px;
+      font-size: 2em;
+      letter-spacing: 15px;
+    }
+
+    .russo {
+      margin-top: 25px;
+      font-size: 1.8em;
+      font-weight: bold;
+      color: #ff0000;
+    }
+
+    .credit {
+      margin-top: 60px;
+      font-size: 0.9em;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div id="inicio">
+    <h1>Sejam bem-vindos ao meu trabalho</h1>
+    <button onclick="entrar()">Entrar</button>
+  </div>
+
+  <div id="terror">
+    <p>Infelizmente você rodou, cara...</p>
+    <div class="caveiras">☠️ ☠️ ☠️ ☠️</div>
+    <div class="russo">Платите за свои ошибки!</div>
+    <div class="credit">Credit: TR</div>
+  </div>
+
+  <script>
+    function entrar() {
+      document.getElementById("inicio").style.display = "none";
+      document.getElementById("terror").style.display = "flex";
+    }
+  </script>
+</body>
+</html>
